@@ -89,9 +89,14 @@ body {
 @keyframes twinkle { from { opacity: .25; } to { opacity: 1; } }
 
 /* ---------- the card ---------- */
-.card { width: min(390px, 100%); perspective: 1600px; margin-block: 14px; animation: rise .9s cubic-bezier(.2,.7,.2,1) both, hover 3.6s ease-in-out .9s infinite alternate; }
+.card { width: min(390px, 100%); perspective: 1600px; margin-block: 14px; animation: spin-in 1.5s cubic-bezier(.16,.84,.3,1) 1.5s both, hover 3.6s ease-in-out 3s infinite alternate; }
 .card.reading { animation-play-state: paused; }
-@keyframes rise { from { opacity: 0; transform: translateY(30px) scale(.94); } to { opacity: 1; transform: translateY(9px) rotate(-.6deg); } }
+@keyframes spin-in {
+  0% { opacity: 0; transform: translateY(9px) rotate(-900deg) scale(0); }
+  12% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(9px) rotate(-.6deg) scale(1); }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hover { from { transform: translateY(9px) rotate(-.6deg); } to { transform: translateY(-11px) rotate(.6deg); } }
 .flip { display: grid; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.6,.05,.25,1); }
 .flip.open { transform: rotateY(-180deg); }
@@ -127,7 +132,7 @@ body {
 .star-mark { display: block; width: 132px; height: auto; margin: 0 auto -4px; }
 .sign { position: absolute; right: 22px; bottom: 14px; font-size: 1.6em; line-height: 1; }
 
-.hint { font-family: var(--display); font-style: italic; font-size: 1.1rem; color: var(--starlight); text-align: center; min-height: 1.4em; }
+.hint { font-family: var(--display); font-style: italic; font-size: 1.1rem; color: var(--starlight); text-align: center; min-height: 1.4em; animation: fade-in .8s ease 3s both; }
 .ghost { font: 500 .85rem var(--body); color: var(--mist); background: transparent; border: 1px solid rgba(197,205,242,.4); border-radius: 99px; padding: 8px 18px; cursor: pointer; }
 .ghost:hover { border-color: var(--mist); color: var(--starlight); }
 .ghost:focus-visible { outline: 3px solid var(--starlight); outline-offset: 3px; }
@@ -141,7 +146,7 @@ body {
   .hint { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card, .night i { animation: none; }
+  .card, .hint, .night i { animation: none; }
   .night b { display: none; }
   .flip { transition: none; }
 }
