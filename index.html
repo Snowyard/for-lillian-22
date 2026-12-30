@@ -132,6 +132,14 @@ body {
 .ghost:hover { border-color: var(--mist); color: var(--starlight); }
 .ghost:focus-visible { outline: 3px solid var(--starlight); outline-offset: 3px; }
 
+/* phones: the whole card 15% smaller */
+@media (max-width: 600px) {
+  .card { width: 85%; }
+  .page { padding: 28px 22px 42px; gap: 17px; font-size: 1rem; }
+  .star-mark { width: 112px; }
+  .sign { right: 18px; bottom: 12px; }
+  .hint { font-size: 1rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .card, .night i { animation: none; }
   .night b { display: none; }
