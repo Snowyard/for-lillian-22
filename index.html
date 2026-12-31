@@ -182,7 +182,7 @@ body {
     flip.classList.toggle('open', open); card.classList.toggle('reading', open);
     inside.inert = !open; coverBtn.inert = open;
     hint.hidden = open; closeBtn.hidden = !open;
-    if (open) { burst(innerWidth / 2, innerHeight * .35, 70); closeBtn.focus({ preventScroll: true }); }
+    if (open) closeBtn.focus({ preventScroll: true });
     else coverBtn.focus({ preventScroll: true });
   }
   coverBtn.addEventListener('click', function () { setOpen(true); });
